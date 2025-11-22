@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}My Outfits - Smart Wardrobe{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>My Outfits</h2>
+  <p>Your saved outfit combinations</p>
+</div>
+
+<div class="container">
+  <div style="text-align: center; margin-bottom: 24px;">
+    <a href="/outfits/new/" class="btn btn-primary">+ Create New Outfit</a>
+    <a href="/recommend/" class="btn" style="margin-left: 12px;">Get AI Suggestion</a>
+  </div>
+
+  {% if outfits %}
+    <div class="cards">
+      {% for outfit in outfits %}
+        <article class="card" style="cursor: pointer;" onclick="window.location.href='/outfits/{{ outfit.id }}/'">
+          {% if outfit.photo %}
+            <img src="{{ outfit.photo.url }}" alt="{{ outfit.name }}" />
+          {% else %}
+            <div style="width: 100%; height: 240px; background: var(--color-surface-light); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted);">
+              <span>No Photo</span>
+            </div>
+          {% endif %}
+          <div class="card-content">
+            <h3>{{ outfit.name }}</h3>
+            <p>{{ outfit.get_occasion_display }} • {{ outfit.get_weather_tag_display }}</p>
+            <div class="meta">
+              <span>{{ outfit.items.count }} item{{ outfit.items.count|pluralize }}</span>
+              {% if outfit.is_shared %}<span style="color: var(--color-primary);">🔗 Shared</span>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 80px 24px;">
+      <div style="font-size: 4rem; margin-bottom: 24px;">👔</div>
+      <h2 style="font-size: 2rem; margin-bottom: 16px;">No Outfits Yet</h2>
+      <p style="color: var(--color-text-muted); margin-bottom: 32px;">Start creating outfits or save AI suggestions!</p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <a href="/outfits/new/" class="btn btn-primary">Create Outfit</a>
+        <a href="/recommend/" class="btn">Get AI Suggestion</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Outfit Calendar - Smart Wardrobe{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>Outfit Calendar</h2>
+  <p>{{ year }} / {{ month|stringformat:"02d" }}</p>
+</div>
+<div class="container">
+  <div class="calendar">
+    {% for d in days %}
+    <div class="day">
+      <div class="date">{{ d.date.day }}</div>
+      {% for o in d.outfits %}
+        <div style="margin-top: 8px;">
+          <a href="/outfits/{{ o.id }}/" style="color: var(--color-primary); text-decoration: none; font-size: 0.9rem; display: block; padding: 4px 8px; background: var(--color-surface-light); border-radius: 4px;">{{ o.name }}</a>
+        </div>
+      {% empty %}
+        <div class="muted" style="margin-top: 8px;">No outfits</div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

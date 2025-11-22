@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Your Wardrobe - Smart Wardrobe{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>Your Wardrobe</h2>
+  <p>Organize and discover your style</p>
+</div>
+
+<div class="filters">
+  <a href="/dashboard/" class="filter-btn {% if not request.GET.category %}active{% endif %}">All</a>
+  {% for cat in category_list %}
+    {% if cat.items %}
+      <a href="?category={{ cat.key }}" class="filter-btn {% if request.GET.category == cat.key %}active{% endif %}">{{ cat.label }}</a>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<div class="container">
+  <div style="text-align: center; margin-bottom: 24px;">
+    <a href="/items/add/" class="btn btn-primary">+ Add Item</a>
+    <a href="/wear/log/" class="btn" style="margin-left: 12px;">Log Wear</a>
+  </div>
+
+  {% for cat in category_list %}
+    {% if cat.items %}
+      <section>
+        <h3>{{ cat.label }}</h3>
+        <div class="cards">
+          {% for item in cat.items %}
+            <article class="card">
+              <img src="{{ item.photo.url }}" alt="{{ item.name }}" />
+              <div class="card-content">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.brand }} • {{ item.color }}</p>
+                <div class="meta">
+                  <span>Worn {{ item.wear_count }}x</span>
+                  {% if item.favorite %}<span class="favorite">★</span>{% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% empty %}
+    <div style="text-align: center; padding: 80px 24px;">
+      <div style="font-size: 4rem; margin-bottom: 24px;">👔</div>
+      <h2 style="font-size: 2rem; margin-bottom: 16px;">Your Wardrobe is Empty</h2>
+      <p style="color: var(--color-text-muted); margin-bottom: 32px;">Start building your wardrobe by adding your first item!</p>
+      <a href="/items/add/" class="btn btn-primary">Add Your First Item</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

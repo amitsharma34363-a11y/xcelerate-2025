@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ title|default:'Form' }} - Smart Wardrobe{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h2>{{ title|default:'Form' }}</h2>
+  </div>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if title == 'Add Item' %}
+    <div style="background: var(--color-success-bg); border: 1px solid var(--color-success-border); padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; color: var(--color-text);">
+      <strong>✨ AI Color Detection:</strong> The color will be automatically detected from your uploaded photo using AI.
+    </div>
+    {% endif %}
+    <div style="display: flex; gap: 12px; margin-top: 24px;">
+      <button type="submit" class="btn-primary">Save</button>
+      <a href="javascript:history.back()" class="btn" style="text-decoration: none; display: inline-block;">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
